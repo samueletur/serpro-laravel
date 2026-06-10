@@ -1,0 +1,46 @@
+{
+    "name": "incode/serpro-consulta-cpf-laravel",
+    "description": "Pacote Laravel para integrar a API Consulta CPF da SERPRO",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "serpro",
+        "cpf",
+        "oauth2",
+        "consulta-cpf"
+    ],
+    "authors": [
+        {
+            "name": "Incode",
+            "email": "contato@incode.dev"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/SEU-USUARIO/serpro-laravel/issues",
+        "source": "https://github.com/SEU-USUARIO/serpro-laravel"
+    },
+    "require": {
+        "php": "^8.1",
+        "ext-json": "*",
+        "guzzlehttp/guzzle": "^7.8",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Serpro\\ConsultaCpf\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Serpro\\ConsultaCpf\\SerproConsultaCpfServiceProvider"
+            ],
+            "aliases": {
+                "SerproConsultaCpf": "Serpro\\ConsultaCpf\\Facades\\SerproConsultaCpf"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
