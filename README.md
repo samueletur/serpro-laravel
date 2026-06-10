@@ -97,28 +97,6 @@ class ConsultaController
 - `SERPRO_TOKEN_URL` e `SERPRO_CPF_BASE_URL` devem usar HTTPS e apontar para domínios `*.serpro.gov.br`; URLs inválidas impedem o boot da aplicação.
 - Em `consultaCpf()`, os headers `Authorization` e `Accept` são sempre definidos pelo pacote e não podem ser sobrescritos. Não passe input de usuário em `$headers`.
 
-## Publicação no GitHub
-
-Na pasta do pacote:
-
-```bash
-git init
-git add .
-git commit -m "Initial release: pacote Laravel Consulta CPF SERPRO"
-git branch -M main
-git remote add origin git@github.com:SEU-USUARIO/serpro-laravel.git
-git push -u origin main
-```
-
-Crie uma tag de versão para o Composer resolver releases estáveis:
-
-```bash
-git tag -a v1.0.0 -m "Versão 1.0.0"
-git push origin v1.0.0
-```
-
-Atualize em `composer.json` os campos `authors`, `support` e o nome do pacote (`name`) conforme sua organização no GitHub.
-
 ## Referência de documentação
 
 - Introdução da API Consulta CPF: <https://apicenter.estaleiro.serpro.gov.br/documentacao/consulta-cpf/pt/>
