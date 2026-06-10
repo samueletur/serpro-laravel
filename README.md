@@ -70,7 +70,7 @@ SERPRO_ACCEPT=application/json
 ```php
 use Serpro\ConsultaCpf\Facades\SerproConsultaCpf;
 
-$dados = SerproConsultaCpf::consultaCpf('40442820135');
+$dados = SerproConsultaCpf::consultaCpf('12345678909'); // CPF fictício para exemplo
 ```
 
 ### Via injeção de dependência
@@ -82,7 +82,7 @@ class ConsultaController
 {
     public function show(SerproConsultaCpfClient $client)
     {
-        $dados = $client->consultaCpf('40442820135');
+        $dados = $client->consultaCpf('12345678909'); // CPF fictício para exemplo
 
         return response()->json($dados);
     }
@@ -94,6 +94,8 @@ class ConsultaController
 - O token OAuth2 é renovado automaticamente quando necessário.
 - O pacote normaliza CPF com máscara para apenas dígitos.
 - Por padrão, o pacote aponta para a API v2 em produção (`consulta-cpf-df` + `/v2/cpf/{cpf}`). Para trial, use `consulta-cpf-df-trial` com prefixo `/v1`.
+- `SERPRO_TOKEN_URL` e `SERPRO_CPF_BASE_URL` devem usar HTTPS e apontar para domínios `*.serpro.gov.br`; URLs inválidas impedem o boot da aplicação.
+- Em `consultaCpf()`, os headers `Authorization` e `Accept` são sempre definidos pelo pacote e não podem ser sobrescritos. Não passe input de usuário em `$headers`.
 
 ## Publicação no GitHub
 

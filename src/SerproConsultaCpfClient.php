@@ -28,6 +28,9 @@ class SerproConsultaCpfClient
     /**
      * Consulta dados cadastrais de um CPF.
      *
+     * @param  array<string, string>  $query  Parâmetros de query string adicionais
+     * @param  array<string, string>  $headers  Headers adicionais; Authorization e Accept são sempre definidos pelo pacote
+     *
      * @throws InvalidCpfException
      * @throws SerproConsultaCpfException
      */
@@ -107,10 +110,7 @@ class SerproConsultaCpfClient
         try {
             $response = $this->http->request('GET', $this->buildCpfPath($cpf), [
                 'base_uri' => rtrim($this->baseUrl, '/') . '/',
-                'headers' => array_merge([
-                    'Authorization' => "Bearer {$token}",
-                    'Accept' => $this->accept,
-                ], $headers),
+                'headers' => $this->buildRequestHeaders($token, $headers),
                 'query' => $query,
             ]);
         } catch (GuzzleException $e) {
@@ -123,10 +123,7 @@ class SerproConsultaCpfClient
                 try {
                     $retry = $this->http->request('GET', $this->buildCpfPath($cpf), [
                         'base_uri' => rtrim($this->baseUrl, '/') . '/',
-                        'headers' => array_merge([
-                            'Authorization' => "Bearer {$token}",
-                            'Accept' => $this->accept,
-                        ], $headers),
+                        'headers' => $this->buildRequestHeaders($token, $headers),
                         'query' => $query,
                     ]);
 
@@ -161,6 +158,18 @@ class SerproConsultaCpfClient
     private function buildCpfPath(string $cpf): string
     {
         return ltrim(trim($this->apiPrefix, '/') . '/cpf/' . $cpf, '/');
+    }
+
+    /**
+     * @param  array<string, string>  $customHeaders
+     * @return array<string, string>
+     */
+    private function buildRequestHeaders(string $token, array $customHeaders): array
+    {
+        return array_merge($customHeaders, [
+            'Authorization' => "Bearer {$token}",
+            'Accept' => $this->accept,
+        ]);
     }
 
     /**
