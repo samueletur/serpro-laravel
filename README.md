@@ -5,7 +5,7 @@ Pacote Composer para integrar a API Consulta CPF da SERPRO em projetos Laravel, 
 ## Requisitos
 
 - PHP 8.1+
-- Laravel 10, 11 ou 12
+- Laravel 10, 11, 12 ou 13
 - Contrato da API com `consumer_key` e `consumer_secret` na Área do Cliente SERPRO
 
 ## Instalação
@@ -20,7 +20,7 @@ Pacote Composer para integrar a API Consulta CPF da SERPRO em projetos Laravel, 
     "repositories": [
         {
             "type": "vcs",
-            "url": "https://github.com/SEU-USUARIO/serpro-laravel.git"
+            "url": "https://github.com/samueletur/serpro-laravel"
         }
     ],
     "require": {
